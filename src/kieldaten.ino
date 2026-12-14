@@ -1,7 +1,7 @@
 /*
     Name:       Kieldaten.ino
-    Created:	18.11.2026
-    Update: 	V1.0.0 vom 19.11.2026
+    Created:	14.10.2026
+    Update: 	V1.1.0 vom 149.12.2026
     Author:     Gerry Sebb
 */
 
@@ -19,19 +19,16 @@
 #include <ESPAsyncWebServer.h>
 #include <LittleFS.h>
 #include <Wire.h>
-#include "PmodToF.h"
 #include <NMEA2000_CAN.h>
 #include <NMEA2000.h>
 #include <N2kMessages.h>
 #include "NMEA0183Telegram.h"
+#include "TOF_Sense.h"
 
 // NMEA2000
 Preferences preferences;             // Nonvolatile storage on ESP32 - To store LastDeviceAddress
 
-// TOF Sensor Status
 bool bToF_Status = false;
-bool bToF_CalibrationLoaded = false;
-
 
 //NMEA 0183 Stream
 WiFiUDP udp;  // Create UDP instance
@@ -120,16 +117,15 @@ void setup()
   I2C_scan();
 
   // Initialize TOF Sensor
-  bToF_Status = PmodToF::begin(bToF_CalibrationLoaded);
+  TOF_Parameter parameter;
+  TOF_Inquire_I2C_Decoding(parameter);
+  bToF_Status = parameter.dis_status;
   if (bToF_Status) {
-    Serial.println("Pmod ToF ISL29501 initialized in I2C single-shot mode");
+    Serial.println("ToFinitialized in I2C");
     bI2C_Status = 1;
     flashLED(LED(Green)); // Flash LED to indicate successful ToF initialization
-    if (!bToF_CalibrationLoaded) {
-      Serial.println("Pmod ToF calibration not found in EEPROM; distances may be inaccurate");
-    }
   } else {
-    Serial.println("Pmod ToF ISL29501 initialization failed");
+    Serial.println("ToF initialization failed");
     bI2C_Status = 0;
     flashLED(LED(Red)); // Flash LED to indicate failed ToF initialization
   }
@@ -265,25 +261,23 @@ void loop()
   Serial.printf("Soft-AP IP address = %s\n", WiFi.softAPIP().toString());
   sCL_Status = sWifiStatus(WiFi.status());
 
-
-  Calibration::process();
-  if (bToF_Status && Calibration::measurementAllowed()) {
-    float distanceMeters;
-    if (PmodToF::readDistanceMeters(distanceMeters)) {
-      fSStellung = distanceMeters * 100.0f;
-      Serial.println("Pmod ToF I2C read successful");
-      flashLED(LED(Blue), 5);
-    } else {
-      Serial.println("Pmod ToF I2C read failed\n");
+  TOF_Parameter parameter;
+  TOF_Inquire_I2C_Decoding(parameter);
+  if (bToF_Status == 1) {
+      float distanceMeters = parameter.dis;
+     fSStellung = distanceMeters * 100.0f;
+      Serial.println("ToF I2C read successful");
+      flashLED(LED(Blue), 5);  
+      fAbsTief = fSStellung + fKielOffset;
+      Serial.printf("Kiel ausgefahren: %f cm\n", fSStellung);
+      Serial.printf("Tiefgang: %f cm\n", fAbsTief);
+  } else {
+      Serial.println("ToF I2C read failed\n");
       flashLED(LED(Red),5);
     }
-    fAbsTief = fSStellung + fKielOffset;
-    Serial.printf("Kiel ausgefahren: %f cm\n", fSStellung);
-    Serial.printf("Tiefgang: %f cm\n", fAbsTief);
-
+    
     // Send Messages NMEA 0183
     SendNMEA0183Message(sendXDRKiel()); // Send NMEA0183 Message for Kiel
-  }
 
   delay(200);
 

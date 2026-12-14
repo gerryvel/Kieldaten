@@ -4,7 +4,7 @@
 #include <Arduino.h>
 
 // Versionierung
-#define VersionSoftware "1.0.0.0 (2026-11-18)"  // Version Software
+#define VersionSoftware "1.1.0.0 (2026-12-14)"  // Version Software
 #define VersionHardware "2.5.0.0 (2025-11-30)"  // Version Hardware
 
 // Configuration N2k
