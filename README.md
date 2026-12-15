@@ -49,8 +49,6 @@ The TOF Laser Range Sensor series is a laser ranging sensor based on TOF (Time o
 
 
 
-PCB by Aisler [Link](https://aisler.net/p/NZFHAMAJ)
-
 ## Webinterface
 
 
