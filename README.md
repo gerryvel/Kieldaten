@@ -1,4 +1,4 @@
-#BD Kiel Modul
+# BD Kiel Sensor Modul
 
 The ESP32 in this project is an Adafruit Huzzah! ESP32. This is a small module without USB connector.
 
@@ -11,8 +11,8 @@ NMEA2000 are Linear Actor available with PGN 128780.
 ## TOF Laser Range Sensor Mini
 
 This Waveshare TOF (time of flight) is a mini laser ranging sensor with embedded MCU and ranging algorithm, which the measuring range is up to 7.8m and the accuracy is up to ±4cm.
-Te TOF has a "Field of View (FOV)" from 2°-3°.
-It's a Hardware Assistant avaliable [Link](https://www.waveshare.com/wiki/TOF_Laser_Range_Sensor_Mini?srsltid=AY6E9636LqBOvCsdonxcy6JOcJHQ8IlEtctg774AnhcbrSqLkWIAvJib) for Test and Firmwar-Update.
+The TOF has a "Field of View (FOV)" from 2°-3°. This is very small and good for the "Kielschacht".
+It's a Hardware Assistant avaliable [Link](https://www.waveshare.com/wiki/TOF_Laser_Range_Sensor_Mini?srsltid=AY6E9636LqBOvCsdonxcy6JOcJHQ8IlEtctg774AnhcbrSqLkWIAvJib) for Test and Firmware-Update.
 
 The 12 Volt is reduced to 5 Volt with a DC Step-Down_Converter. 12V DC comes from the N2k Bus Connector with the M12 Connector.
 
@@ -22,11 +22,11 @@ The HTML Data upload separately with
 - VS-Code > Build Filesystem and Upload Filesystem Image (PlatformIO) 
 from /data directory.
 
-# Physik:
+# Physik
 
 The TOF Laser Range Sensor series is a laser ranging sensor based on TOF (Time of Flight) technology. With a built-in controller and ranging algorithm, the ranging range can reach 7.8m and the accuracy is up to ±4cm. It supports UART, I2C and I/O complementary level output communication, with an ultra-small FOV angle, enabling stronger resistance to light interference for longer distance, suitable for both indoor and outdoor environments, with the highest light intensity resistance of approximately 100K LUX, which can be used as a distance measurement tool for distance detection, can also be used as a robot obstacle avoidance/route planning, and can also be used for ceiling detection and material level measurement and other fields. 
 
-# Partlist:
+# Partlist
 
 - TOF Mini Laser Range Sensor [Link](https://www.waveshare.com/tof-laser-range-sensor-mini.htm?srsltid=AY6E962-6egqFULffjXEt2RjNRnC6zmp45wjj5hk0bU73lOjESGbb7W7)
 - Resistor 200Ohm , 10kOhm
@@ -58,5 +58,5 @@ PCB by Aisler [Link](https://aisler.net/p/NZFHAMAJ)
 
 # Versions
 
-
+- 1.1 change to Waveshare TOF
 - 1.0 working Version
