@@ -116,7 +116,7 @@ void readConfig(String filename) {
 		Serial.println("deserializeJson ok");
 		{
 			Serial.println("Lese Daten aus Config - Datei");
-			strcpy(tWeb_Config.wAP_SSID, testDocument["SSID"] | "Bootsdaten");
+			strcpy(tWeb_Config.wAP_SSID, testDocument["SSID"] | "Kieldaten");
 			strcpy(tWeb_Config.wAP_IP, testDocument["IP"] | "192.168.16.1");
 			strcpy(tWeb_Config.wAP_Password, testDocument["Password"] | "12345678");
 			strcpy(tWeb_Config.wKiel_Offset, testDocument["Kiel_Offset"] | "70.0");

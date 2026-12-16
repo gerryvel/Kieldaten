@@ -20,7 +20,7 @@ BoardInfo::BoardInfo()
 {
     // Konstruktor der Klasse
     // ChipID auslesen
-    //The chip ID is essentially its MAC address(length: 6 bytes).
+    // The chip ID is essentially its MAC address(length: 6 bytes).
     m_chipid = 0;
     m_chipid = ESP.getEfuseMac(); //The chip ID is essentially its MAC address(length: 6 bytes).
     // Chip - Info auslesen
@@ -112,4 +112,23 @@ void BoardInfo::ShowChipTemperature()
     temp_celsius = ( temp_farenheit - 32 ) / 1.8;
     Serial.printf("Temperatur Board: %i Fahrenheit\n", temp_farenheit);
     Serial.printf("Temperatur Board: %.1f °C\n", temp_celsius);
+}
+
+uint32_t lastCheck = 0;
+uint32_t busyMicros = 0;
+
+void BoardInfo::ShowCPUload() 
+{
+    uint32_t start = micros();
+    // --- eigentliche Arbeit ---
+    delay(10); // gibt FreeRTOS Idle-Zeit
+    busyMicros += micros() - start;
+
+    uint32_t now = millis();
+    if (now - lastCheck >= 1000) {
+        float loadPct = (busyMicros / 10000.0f); // grober Richtwert in %
+        Serial.printf("Approx Loop Load: %.1f%%\n", loadPct);
+        busyMicros = 0;
+        lastCheck = now;
+    }
 }

@@ -1,5 +1,5 @@
-{   "ssid": "Kieldaten",
+{   "SSID": "Kieldaten",
     "IP": "192.168.16.35",
-    "passwort": "12345678",
+    "Password": "12345678",
     "Kiel_Offset":"35.0"
 }

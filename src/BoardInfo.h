@@ -12,7 +12,7 @@ public:
     void ShowChipID();
     void ShowChipInfo();
     void ShowChipTemperature();
-
+    void ShowCPUload();
     String ShowChipIDtoString();
     
 protected:

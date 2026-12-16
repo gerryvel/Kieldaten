@@ -112,6 +112,9 @@ void setup()
 
   Serial.println("\nConfigdata : AP SSID: " + AP_SSID + " , Passwort: " + AP_PASSWORD + " , Kieloffset: " + fKielOffset);
 
+  //LED
+  LEDInit();
+
   // I2C
   Wire.begin(I2C_SDA, I2C_SCL);
   I2C_scan();
@@ -129,9 +132,6 @@ void setup()
     bI2C_Status = 0;
     flashLED(LED(Red)); // Flash LED to indicate failed ToF initialization
   }
-
-  //LED
-  LEDInit();
     
   // Boardinfo	
   sBoardInfo = boardInfo.ShowChipIDtoString();
@@ -306,6 +306,7 @@ void loop()
 
   // Website Data	
   freeHeapSpace();
+  boardInfo.ShowCPUload();
   
   if (IsRebootRequired) {
     Serial.println("Rebooting ESP32: "); 
